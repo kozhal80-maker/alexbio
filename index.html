@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Лэндинг — Профиль / Проверка 18+</title>
+  <style>
+    :root{--bg:#f7f8fb;--card:#ffffff;--accent:#17c38a;--pink:#ff2d74;--shadow:0 10px 30px rgba(22,27,45,0.06);--muted:#9aa0a6}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; margin:0; background:var(--bg); color:#161b2d}
+    .wrap{min-height:100vh; display:flex; align-items:center; justify-content:center; padding:40px}
+    .layout{display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,420px)); gap:36px; width:100%; max-width:980px}
+    .card{background:var(--card); border-radius:12px; padding:28px; box-shadow:var(--shadow); text-align:center}
+    .avatar{width:120px; height:120px; border-radius:50%; object-fit:cover; border:6px solid rgba(255,255,255,0.9); box-shadow:0 6px 18px rgba(20,30,60,0.08); margin:0 auto}
+    .name{font-size:20px; margin:18px 0 8px}
+    .verified{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:13px}
+    .go-btn{display:inline-block; margin-top:18px; background:linear-gradient(180deg,#25d08f,#0fb76a); color:#fff; padding:16px 36px; border-radius:12px; font-weight:600; text-decoration:none}
+    .age-card{padding:36px 20px}
+    .age-avatar{width:140px; height:140px; border-radius:50%; object-fit:cover; margin:0 auto; box-shadow:0 8px 28px rgba(20,30,60,0.08)}
+    .age-title{font-weight:700; font-size:22px; margin:20px 0}
+    .pink-btn{background:var(--pink); color:#fff; border:none; padding:14px 28px; border-radius:12px; font-weight:700; cursor:pointer}
+    .nav{position:fixed; left:0; right:0; bottom:16px; display:flex; justify-content:center; gap:18px}
+    .nav button{background:transparent; border:none}
+    .hidden{display:none}
+    @media (max-width:420px){.wrap{padding:18px} .card{padding:20px}}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="layout">
+      <div class="card" id="profileCard">
+        <img src="avatar.jpg" alt="avatar" class="avatar" id="profileAvatar">
+        <div class="name">Анечка Лисова <span title="онлайн" style="display:inline-block;width:10px;height:10px;background:#1fd07a;border-radius:50%;margin-left:8px;vertical-align:middle"></span></div>
+        <div class="verified">✔ профиль подтверждён</div>
+        <a href="#" class="go-btn" id="gotoBtn">ПЕРЕЙТИ | GO TO</a>
+      </div>
+      <div class="card age-card" id="ageCard">
+        <img src="https://picsum.photos/seed/p2/500/500" alt="age avatar" class="age-avatar" id="ageAvatar">
+        <div class="age-title">ТЕБЕ ЕСТЬ 18 ?</div>
+        <button class="pink-btn" id="yesBtn">ДА</button>
+      </div>
+    </div>
+  </div>
+  <div class="nav" aria-hidden="true">
+    <button>&larr;</button>
+    <button>&#128293;</button>
+    <button>&#8635;</button>
+  </div>
+  <script>
+    const gotoBtn = document.getElementById('gotoBtn');
+    const profileCard = document.getElementById('profileCard');
+    const ageCard = document.getElementById('ageCard');
+    const yesBtn = document.getElementById('yesBtn');
+    gotoBtn.addEventListener('click', (e)=>{
+      e.preventDefault();
+      profileCard.style.transition = 'all 220ms ease';
+      profileCard.style.transform = 'translateY(-10px)';
+      profileCard.style.opacity = '0.0';
+      setTimeout(()=>{ profileCard.classList.add('hidden'); }, 220);
+      ageCard.style.transform = 'translateY(0)';
+    });
+    yesBtn.addEventListener('click', ()=>{
+      const target = 'https://example.com/welcome';
+      window.location.href = target;
+    });
+  </script>
+</body>
+</html>
